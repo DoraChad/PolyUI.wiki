@@ -4,7 +4,8 @@
 
 PolyUI uses a tree like structure to organize UI:
 
-`            window.PUI.build(kN(this, JD, 'f'), () => {
+```
+            window.PUI.build(kN(this, JD, 'f'), () => {
                 PUI.tree("test")    
                     .div
                         .h1("Welcome")
@@ -17,4 +18,5 @@ PolyUI uses a tree like structure to organize UI:
                             .background("purple")
                     .h2("Footer")
                         .color("white")
-            })`
+            })
+```
