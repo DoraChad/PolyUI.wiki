@@ -2,16 +2,17 @@
 
 ## The Basics:
 
-PolyUI uses a tree like structure to organize UI creation:
+PolyUI organizes UI creation with a tree structure based around line indentation:
+
 
 ```
 window.PUI.build(kN(this, JD, 'f'), () => {
     PUI.tree("test")    
-        .div
+        .div("div-1")
             .h1("Welcome")
                 .css("color", "yellow")
                 .css("marginBottom", "20px")
-        .div
+        .div("div-2")
             .button("Play", "play.svg")
                 .cssSheet({ background: "green", padding: "20px" })
             .button("Options", "settings.svg")
@@ -20,3 +21,5 @@ window.PUI.build(kN(this, JD, 'f'), () => {
             .color("white")
 })
 ```
+
+In this example, h1 is a child of div-1, and the buttons are children of div-2.
