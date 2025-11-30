@@ -2,7 +2,7 @@
 
 ## The Basics:
 
-PolyUI organizes UI creation with a tree structure based around line indentation:
+The PolyUI organizes UI creation with a tree structure based around line indentation:
 
 
 ```
@@ -22,28 +22,28 @@ window.PUI.build(kN(this, JD, 'f'), () => {
 })
 ```
 
-In this example, h1 is a child of div-1, and the buttons are children of div-2.
+The API determines what elements are children of other based off line indentation.
 
 
-## Starting UI creation
+## UI creation
 
-To start a PolyUI tree, you must first call the build function:
+To start a PolyUI tree, you must first call the build function and define a tree:
 ```
 window.PUI.build(root, () => {
-    //build code
+    PUI.tree(name)
 })
 ```
 
--# (The PolyUI PML class is stored at window.PUI, which is where you can get the build function from)
-You must pass in the root of the tree into this function (the element that the very first div is appended to).
+Arguments:
+- root: The place the tree starts from.
+- name: The name of the tree (organization👍)
 
 
-Next, you MUST start the build code off with the PUI.tree function:
-```
-window.PUI.build(root, () => {
-    PUI.tree("custom-menu")
-})
-```
+These functions:
+- Define the root of the tree where every element is appended to
+- Create a base div for organization (with and id of "pui-tree-{name}")
 
--# (We switch to 'PUI.' for the inner function because it is parsed and ran within the PolyUI script)
-This function creates the very first div within the root you defined, and is where all further UI code will append into. You must pass in a name for this tree, which will be given to the divs id as: "pui-tree-{name}"
+
+From here, you can define the tree however you want with these elements and these modifiers:
+
+### All Elements:
